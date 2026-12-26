@@ -53,6 +53,7 @@ An audio-based recognition module is planned for integration as a separate compo
 ## 🛠️ Technologies Used
 
 | Component | Technology |
+|---|---|
 | Programming Language | Python |
 | Deep Learning | TensorFlow / Keras |
 | Pre-trained Model | MobileNetV2 |
@@ -77,6 +78,7 @@ The model was adapted using transfer learning to classify 25 bird species.
 ### Model Performance
 
 | Metric | Result |
+|---|---|
 | Validation Accuracy | 92.20% |
 | Test Accuracy | 94.27% |
 | Test Precision (Macro) | 94.44% |
