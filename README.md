@@ -15,6 +15,20 @@ The current implementation focuses on **image-based bird recognition**, using a 
 
 An audio-based recognition module is planned for integration as a separate component.
 
+## 📸 Application Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Bird Identification Results
+![Identification Results](screenshots/identification-result.png)
+
+### Species Library
+![Species Library](screenshots/species-library.png)
+
+### Additional Application View
+![Additional View](screenshots/extra-view.png)
+
 ## ✨ Features
 
 ### Image Recognition
