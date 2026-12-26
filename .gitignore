@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+bird25-env/
+.venv/
+
+# Mac files
+.DS_Store
+
+# Dataset
+dataset/
+dataset_split/
+train/
+valid/
+test/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+
+# Environment secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary uploads and test images
+uploads/
+test_images/
+
+# Old model versions
+model/bird_model.keras
+model/classes.json
+
+# Backup files
+app_backup.py
+static/script_backup.js
+static/style_backup.css
+
+# Temporary sample image
+external_bird.jpg
+
+# Empty/unused file
+check_dataset.py
+templates/index_backup.html

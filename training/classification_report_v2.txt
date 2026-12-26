@@ -1,0 +1,31 @@
+                           precision    recall  f1-score   support
+
+    Asian-Green-Bee-Eater     0.9077    0.9833    0.9440        60
+      Brown-Headed-Barbet     0.9636    0.8833    0.9217        60
+             Cattle-Egret     0.9375    1.0000    0.9677        60
+        Common-Kingfisher     0.9831    0.9667    0.9748        60
+              Common-Myna     0.9355    0.9667    0.9508        60
+         Common-Rosefinch     0.9825    0.9333    0.9573        60
+        Common-Tailorbird     0.8983    0.8833    0.8908        60
+       Coppersmith-Barbet     0.9831    0.9667    0.9748        60
+           Forest-Wagtail     1.0000    0.8500    0.9189        60
+             Gray-Wagtail     0.9286    0.8667    0.8966        60
+                   Hoopoe     1.0000    0.9667    0.9831        60
+               House-Crow     0.8730    0.9167    0.8943        60
+     Indian-Grey-Hornbill     0.8594    0.9167    0.8871        60
+           Indian-Peacock     1.0000    0.9167    0.9565        60
+             Indian-Pitta     0.9194    0.9500    0.9344        60
+            Indian-Roller     0.9206    0.9667    0.9431        60
+           Jungle-Babbler     0.9672    0.9833    0.9752        60
+         Northern-Lapwing     0.9661    0.9500    0.9580        60
+      Red-Wattled-Lapwing     0.9815    0.8833    0.9298        60
+           Ruddy-Shelduck     0.9375    1.0000    0.9677        60
+           Rufous-Treepie     0.9333    0.9333    0.9333        60
+              Sarus-Crane     0.9344    0.9500    0.9421        60
+White-Breasted-Kingfisher     0.9831    0.9667    0.9748        60
+  White-Breasted-Waterhen     0.9062    0.9667    0.9355        60
+            White-Wagtail     0.9091    1.0000    0.9524        60
+
+                 accuracy                         0.9427      1500
+                macro avg     0.9444    0.9427    0.9426      1500
+             weighted avg     0.9444    0.9427    0.9426      1500

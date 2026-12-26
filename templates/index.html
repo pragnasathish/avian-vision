@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIAN VISION | Bird Recognition</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* SPECIES LIBRARY */
+
+        .species-browser {
+            max-width: 850px;
+            margin-top: 30px;
+        }
+
+        .species-selector-panel {
+            background: #ffffff;
+            border: 1px solid #e3e9df;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .species-selector-panel label {
+            display: block;
+            color: #647568;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 9px;
+        }
+
+        .species-search,
+        .species-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #dce5dc;
+            border-radius: 8px;
+            background: #fbfcfa;
+            color: #294b39;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .species-search {
+            margin-bottom: 17px;
+        }
+
+        .species-search:focus,
+        .species-select:focus {
+            border-color: #54856a;
+            box-shadow: 0 0 0 3px rgba(84, 133, 106, 0.10);
+        }
+
+        .species-count {
+            margin-top: 12px;
+            color: #89958b;
+            font-size: 12px;
+        }
+
+        .species-detail {
+            background: #ffffff;
+            border: 1px solid #e3e9df;
+            border-radius: 14px;
+            padding: 30px;
+            min-height: 230px;
+        }
+
+        .species-detail-empty {
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #879389;
+        }
+
+        .species-detail-empty .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+            color: #7b9b83;
+        }
+
+        .species-detail-empty h3 {
+            color: #365744;
+            margin-bottom: 7px;
+        }
+
+        .species-detail-empty p {
+            font-size: 13px;
+            max-width: 350px;
+            line-height: 1.6;
+        }
+
+        .species-detail-kicker {
+            color: #66866d;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .species-detail h2 {
+            color: #294b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin: 0 0 7px;
+        }
+
+        .species-scientific-name {
+            color: #849087;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .species-info-block {
+            border-top: 1px solid #edf0eb;
+            padding-top: 17px;
+            margin-top: 17px;
+        }
+
+        .species-info-block h4 {
+            color: #52765c;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .species-info-block p {
+            color: #657168;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .species-selector-panel,
+            .species-detail {
+                padding: 19px;
+            }
+
+            .species-detail h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-symbol">✳</span>
+                <span>AVIAN <b>VISION</b></span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="side-nav">
+                <button class="nav-item active" data-page="identifyPage">
+                    <span>⌕</span> Identify Bird
+                </button>
+
+                <button class="nav-item" data-page="speciesPage">
+                    <span>◈</span> Species Library
+                </button>
+
+                <button class="nav-item" data-page="aboutPage">
+                    <span>ⓘ</span> About Project
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>Recognition system</strong>
+                    <small>Ready to identify</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+
+            <header class="topbar">
+                <div>
+                    <span class="topbar-caption">BIRD RECOGNITION PLATFORM</span>
+                    <h2 id="pageTitle">Identify a bird</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="system-status">
+                        <span class="status-dot"></span>
+                        System ready
+                    </span>
+                </div>
+            </header>
+
+            <!-- IDENTIFICATION PAGE -->
+            <section class="app-page active" id="identifyPage">
+
+                <div class="welcome-row">
+                    <div>
+                        <span class="section-kicker">IMAGE RECOGNITION</span>
+                        <h1>Discover the bird <span>behind the image.</span></h1>
+                        <p>Upload one or more photographs and let our AI model identify the species.</p>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+
+                    <section class="panel upload-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-kicker">01 / INPUT</span>
+                                <h3>Upload photographs</h3>
+                            </div>
+                            <span class="panel-icon">↑</span>
+                        </div>
+
+                        <div class="drop-zone" id="dropZone">
+                            <div class="upload-symbol">↑</div>
+                            <h3>Drop your bird images here</h3>
+                            <p>or browse photographs from your device</p>
+
+                            <input
+                                type="file"
+                                id="imageInput"
+                                accept="image/*"
+                                multiple
+                            >
+
+                            <button
+                                class="browse-button"
+                                type="button"
+                                onclick="document.getElementById('imageInput').click()"
+                            >
+                                Browse images
+                            </button>
+
+                            <small>JPG, JPEG, PNG · Up to 30 MB per image</small>
+                        </div>
+
+                        <div class="selected-heading">
+                            <strong>SELECTED IMAGES</strong>
+
+                            <div class="selected-actions">
+                                <span id="fileName">No images selected</span>
+
+                                <button
+                                    type="button"
+                                    class="add-images-button"
+                                    onclick="document.getElementById('imageInput').click()"
+                                >
+                                    + Add images
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="image-gallery" id="imageGallery"></div>
+
+                        <button
+                            class="identify-button"
+                            id="predictButton"
+                            onclick="predictBird()"
+                            disabled
+                        >
+                            Identify Bird Species <span>→</span>
+                        </button>
+
+                        <p class="loading-message" id="loading"></p>
+                    </section>
+
+                    <section class="panel results-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-kicker">02 / AI ANALYSIS</span>
+                                <h3>Recognition results</h3>
+                            </div>
+                            <span class="panel-icon">✦</span>
+                        </div>
+
+                        <p class="result-intro">
+                            Your identification results will appear here.
+                        </p>
+
+                        <div id="result">
+                            <div class="empty-result" id="emptyState">
+                                <div class="empty-icon">◎</div>
+                                <h3>Waiting for an image</h3>
+                                <p>Upload a photograph to see the predicted bird species and confidence scores.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <footer class="app-footer">
+                    AVIAN VISION · AI-POWERED BIRD RECOGNITION
+                </footer>
+            </section>
+
+            <!-- SPECIES PAGE -->
+            <section class="app-page" id="speciesPage">
+
+                <div class="page-intro">
+                    <span class="section-kicker">SPECIES DATABASE</span>
+                    <h1>Explore the <span>feathered world.</span></h1>
+                    <p>Search and select a species to explore its information.</p>
+                </div>
+
+                <div class="species-browser">
+
+                    <div class="species-selector-panel">
+
+                        <label for="speciesSearch">
+                            SEARCH SPECIES
+                        </label>
+
+                        <input
+                            type="text"
+                            id="speciesSearch"
+                            class="species-search"
+                            placeholder="Type a bird name..."
+                            autocomplete="off"
+                        >
+
+                        <label for="speciesSelect">
+                            SELECT A BIRD
+                        </label>
+
+                        <select
+                            id="speciesSelect"
+                            class="species-select"
+                        >
+                            <option value="">Choose a bird species</option>
+                        </select>
+
+                        <p class="species-count" id="speciesCount">
+                            25 species available
+                        </p>
+
+                    </div>
+
+                    <div class="species-detail" id="speciesDetails">
+
+                        <div class="species-detail-empty">
+                            <div class="empty-icon">◎</div>
+                            <h3>Select a bird species</h3>
+                            <p>
+                                Choose a species from the dropdown above
+                                to view its scientific name, description
+                                and habitat.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ABOUT PAGE -->
+            <section class="app-page" id="aboutPage">
+
+                <div class="about-layout">
+                    <div>
+                        <span class="section-kicker">ABOUT THE PROJECT</span>
+                        <h1>Where artificial intelligence meets <span>nature.</span></h1>
+
+                        <p>
+                            AVIAN VISION is an AI-powered bird identification
+                            platform developed using deep learning and
+                            computer vision techniques.
+                        </p>
+
+                        <p>
+                            Its image recognition module uses MobileNetV2
+                            transfer learning to classify bird photographs
+                            across 25 species.
+                        </p>
+
+                        <div class="about-stat">
+                            <div>
+                                <strong>25</strong>
+                                <small>Bird species</small>
+                            </div>
+                            <div>
+                                <strong>94.27%</strong>
+                                <small>Test accuracy</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technology-list">
+                        <div class="technology-card">
+                            <span>01</span>
+                            <h3>MobileNetV2</h3>
+                            <p>Deep learning architecture for image classification.</p>
+                        </div>
+
+                        <div class="technology-card">
+                            <span>02</span>
+                            <h3>TensorFlow Lite</h3>
+                            <p>Lightweight model inference and deployment.</p>
+                        </div>
+
+                        <div class="technology-card">
+                            <span>03</span>
+                            <h3>Flask</h3>
+                            <p>Backend API for image processing and predictions.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
